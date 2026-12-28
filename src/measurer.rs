@@ -51,14 +51,18 @@ impl Measurer {
 
     #[inline]
     /// Measure a function by executing it once.
-    pub fn measure<M, K>(&mut self, f: M)
+    ///
+    /// Returns the value produced by `f`.
+    pub fn measure<M, K>(&mut self, f: M) -> K
     where
         M: FnOnce() -> K, {
         let start = Instant::now();
 
-        black_box(f());
+        let value = black_box(f());
 
         self.update(start.elapsed());
+
+        value
     }
 
     #[inline]
